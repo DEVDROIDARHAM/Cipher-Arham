@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+    
+      <header>
+        <div class="header-top">
+          <div class="logo-block">
+            <h1>CIPHER<span>//</span>ARHAM</h1>
+            <div class="tagline">Cryptography Toolkit v2.6 — Offensive Security Edition</div>
+          </div>
+          <div class="status-bar">
+            <div class="status-indicator"><div class="dot"></div> SYSTEM ONLINE</div>
+            <div class="status-indicator"><div class="dot amber"></div> <span id="clock"></span></div>
+            <div>SESSION: <span id="session-id"></span></div>
+          </div>
+        </div>
+      </header>
+    
+      <!-- CIPHER TABS -->
+      <div class="cipher-tabs">
+        <button class="tab-btn active" onclick="setcipher('caesar')">[ Caesar ]</button>
+        <button class="tab-btn" onclick="setcipher('rot13')">[ ROT-13 ]</button>
+        <button class="tab-btn" onclick="setcipher('vigenere')">[ Vigenère ]</button>
+        <button class="tab-btn" onclick="setcipher('base64')">[ Base64 ]</button>
+        <button class="tab-btn" onclick="setcipher('binary')">[ Binary ]</button>
+        <button class="tab-btn" onclick="setcipher('hex')">[ Hex ]</button>
+        <button class="tab-btn" onclick="setcipher('xor')">[ XOR ]</button>
+        <button class="tab-btn" onclick="setcipher('morse')">[ Morse ]</button>
+        <button class="tab-btn" onclick="setcipher('atbash')">[ Atbash ]</button>
+        <button class="tab-btn" onclick="setcipher('reverse')">[ Reverse ]</button>
+      </div>
+    
+      <!-- CIPHER INFO -->
+      <div class="cipher-info">
+        <div class="icon">▶</div>
+        <div id="cipher-desc"></div>
+      </div>
+    
+      <!-- OPTIONS -->
+      <div class="options-row" id="options-row">
+        <span class="opt-label">Mode:</span>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn-encode" onclick="setMode('encode')">ENCODE</button>
+          <button class="toggle-btn" id="btn-decode" onclick="setMode('decode')">DECODE</button>
+        </div>
+        <div id="extra-opts"></div>
+        <button class="toggle-btn" onclick="bruteForce()" id="bf-btn" style="display:none; border-color: var(--amber); color: var(--amber);">⚡ BRUTE</button>
+      </div>
+    
+      <!-- MAIN PANELS -->
+      <div class="main-panel">
+        <div class="panel" data-label="INPUT // PLAINTEXT">
+          <textarea id="input-text" placeholder="> Enter your message here..." oninput="autoProcess()"></textarea>
+          <div class="meta-row">
+            <span>CHARS: <span id="input-len">0</span></span>
+            <span id="input-entropy"></span>
+          </div>
+        </div>
+        <div class="panel" data-label="OUTPUT // CIPHERTEXT">
+          <textarea id="output-text" readonly placeholder="> Output appears here..."></textarea>
+          <div class="meta-row">
+            <span>CHARS: <span id="output-len">0</span></span>
+            <span id="output-entropy"></span>
+          </div>
+        </div>
+      </div>
+    
+      <!-- ACTION BAR -->
+      <div class="action-bar">
+        <button class="btn primary" onclick="processText()"><span>▶ PROCESS</span></button>
+        <button class="btn" onclick="swapIO()"><span>⇌ SWAP</span></button>
+        <button class="btn danger" onclick="clearAll()"><span>✕ CLEAR</span></button>
+        <button class="btn copy-btn" onclick="copyOutput()"><span>⎘ COPY OUTPUT</span></button>
+      </div>
+    
+      <!-- BRUTE FORCE RESULTS -->
+      <div id="bf-panel" style="display:none; margin-bottom: 24px;">
+        <div class="log-header">Brute Force Results</div>
+        <div class="bf-results" id="bf-results"></div>
+      </div>
+    
+      <!-- LOG -->
+      <div class="log-panel">
+        <div class="log-header">Operation Log</div>
+        <div id="log-entries"></div>
+      </div>
+    
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
